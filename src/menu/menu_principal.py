@@ -9,6 +9,8 @@ from src.modelos.modelo_conectar import PromptConexion
 from src.modelos.modelo_sin_memoria import ModeloSinMemoria
 from src.modelos.modelo_con_memoria import ModeloConMemoria
 from src.modelos.modelo_persistencia import ModeloPersistencia
+from src.modelos.modelo_persistencia_ajuste import ModeloPersistenciaAjuste
+
 
 import os
 from rich.console import Console
@@ -40,6 +42,7 @@ class MenuPrincipal():
         print("9. Modelo sin memoria")
         print("10. Modelo con memoria")
         print("11. Modelo con persistencia")
+        print("12. Modelo con persistencia ajustada")
         print("0. Salir")
 
     def ejecutar_opcion(self):
@@ -106,6 +109,10 @@ class MenuPrincipal():
             elif self.opcion == "11":
                 prompt = ModeloPersistencia()
                 prompt.generar_respuestas()
+
+            elif self.opcion == "12":
+                prompt = ModeloPersistenciaAjuste()
+                prompt.generar_respuesta()
                 
             elif self.opcion == "8":
                 prompt = PromptConexion()
