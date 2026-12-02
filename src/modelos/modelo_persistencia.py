@@ -17,7 +17,6 @@ class ModeloPersistencia:
         self.cargar_historial_json()
         
 
-    
     def aumentar_context_json(self):
         with open(self.archivo, 'w') as f:
             json.dump(messages_to_dict(self.historial), f, ensure_ascii=False, indent=4)
